@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+@theme {
+    /* Регистрируем алиасы для наших переменных */
+    --color-main: var(--bg-main);
+    --color-card: var(--bg-card);
+    --color-base-text: var(--text-main);
+    --color-base-border: var(--border-color);
+    --color-brand: #38bdf8; /* Голубой акцент */
+    --color-dark: #050505; /* Глубокий черный для темной темы */
+
+    --font-sans: 'Inter Tight', ui-sans-serif, system-ui;
+}
+
+:root {
+    /* Светлая тема */
+    --bg-main: #ffffff;
+    --bg-card: #f8fafc;
+    --text-main: #0f172a;
+    --border-color: #e2e8f0;
+}
+
+.dark {
+    /* Темная тема */
+    --bg-main: #050505;
+    --bg-card: #111111;
+    --text-main: #ffffff;
+    --border-color: #1e293b;
+}
+
+@layer base {
+    body {
+        /* Применяем базовые цвета и плавный переход */
+        @apply bg-main text-base-text antialiased transition-colors duration-300;
+    }
+}
